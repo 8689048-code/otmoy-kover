@@ -12,7 +12,10 @@ test('the three layers wash off in sequence and a steady rinse still clears a sp
   assert.equal(s.mud[center], 0);
   assert.ok(s.silt[center] > 0 && s.silt[center] < 1);
   assert.equal(s.grime[center], 1);
-  for (let i = 0; i < 25; i++) s.apply(.5, .5);
+  for (let i = 0; i < 6; i++) s.apply(.5, .5);
+  assert.equal(s.silt[center], 0);
+  assert.ok(s.grime[center] > 0 && s.grime[center] < 1, 'the weave is revealed gradually under the final film');
+  for (let i = 0; i < 19; i++) s.apply(.5, .5);
   assert.equal(s.mud[center] + s.silt[center] + s.grime[center], 0);
   assert.ok(s.progress() < .15, 'holding the shower in one spot cannot clean the whole rug');
 });
@@ -59,8 +62,10 @@ test('off-canvas input and invalid values cannot corrupt progress', () => {
 test('the untouched rug and lettering are completely hidden by opaque dirt', () => {
   assert.equal(WashState.opacity(1, 'mud'), 1);
   assert.equal(WashState.opacity(1, 'grime'), 1);
-  assert.equal(WashState.opacity(.6, 'grime'), 1);
-  assert.ok(WashState.opacity(.2, 'grime') < 1);
+  assert.equal(WashState.opacity(1, 'silt'), 1);
+  assert.equal(WashState.opacity(.8, 'grime'), 1);
+  assert.ok(WashState.opacity(.6, 'grime') < 1);
+  assert.ok(WashState.opacity(.2, 'grime') < WashState.opacity(.6, 'grime'));
   assert.equal(WashState.opacity(0, 'grime'), 0);
 });
 

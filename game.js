@@ -55,7 +55,7 @@
   }
   function drawDirt() {
     const rand=seeded(804);
-    for(const [surface,base,dark,light] of [[grime,'#73604a','#34281b50','#c3a57a45'],[mud,'#2c2b25','#070b09a0','#6e624d55'],[silt,'#544b3d','#251e1659','#ae956450']]) {
+    for(const [surface,base,dark,light] of [[grime,'#9a8261','#59432d50','#d6bb8c45'],[mud,'#2c2b25','#070b09a0','#6e624d55'],[silt,'#796248','#392a1d59','#bea27650']]) {
       const c=surface.getContext('2d');
       c.save();c.beginPath();c.rect(R.x,R.y,R.w,R.h);c.clip();
       c.fillStyle=base;c.fillRect(R.x,R.y,R.w,R.h);

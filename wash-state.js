@@ -14,7 +14,7 @@
     toolRadius(tool) { return tool === 'foam' ? .12 : tool === 'brush' ? .10 : this.radius; }
     static opacity(value, layer) {
       // The untouched dirt is fully opaque. The woven design only emerges where rinsed.
-      return Math.min(1, Math.max(0, layer === 'grime' ? value / .38 : Math.pow(value, .8)));
+      return Math.min(1, Math.max(0, layer === 'grime' ? value / .72 : Math.pow(value, .8)));
     }
     apply(x, y, amount = 1, radius = this.radius, tool = 'water') {
       const runoff = { mass: 0, darkness: 0 };
@@ -31,14 +31,14 @@
             continue;
           }
           const boost = 1 + this.foam[i] * (tool === 'brush' ? 3 : 1.3);
-          const outerRate = (tool === 'brush' ? .085 : .18) * boost;
-          const middleRate = (tool === 'brush' ? .20 : .32) * boost;
-          const innerRate = (tool === 'brush' ? .105 : .16) * boost;
+          const outerRate = (tool === 'brush' ? .075 : .16) * boost;
+          const middleRate = (tool === 'brush' ? .14 : .20) * boost;
+          const innerRate = (tool === 'brush' ? .095 : .14) * boost;
           const outer = Math.min(this.mud[i], effort * outerRate);
           this.mud[i] = Math.max(0, this.mud[i] - outer);
           const spent = effort;
           effort -= outer / outerRate;
-          // A thin intermediate film adds roughly a quarter more rinsing effort.
+          // Let the brown film linger between black mud and the gradually revealed weave.
           const middle = Math.min(this.silt[i], Math.max(0, effort) * middleRate);
           this.silt[i] = Math.max(0, this.silt[i] - middle);
           effort -= middle / middleRate;
