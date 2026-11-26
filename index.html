@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f3eb">
+  <meta name="description" content="Води струёй воды, смывай грязь и открывай вышитую надпись «копошимся самостоятельно». Простая игра без таймера.">
+  <meta property="og:title" content="Отмой ковёр">
+  <meta property="og:description" content="Один ковёр. Немного воды. Никакой спешки.">
+  <meta property="og:type" content="website">
+  <title>Отмой ковёр</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='5' width='48' height='54' rx='3' fill='%238d302b'/%3E%3Cpath d='M14 11h36v42H14z' fill='none' stroke='%23e9ce97' stroke-width='3'/%3E%3Cpath d='m32 18 12 14-12 14-12-14z' fill='%23e9ce97'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=win-popup-1">
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="water" viewBox="0 0 24 24"><path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11Z"/><path d="M9 14a3 3 0 0 0 3 3"/></symbol>
+    <symbol id="soap" viewBox="0 0 24 24"><rect x="5" y="10" width="13" height="12" rx="3"/><path d="M9 10V6h5v4M11.5 6V2h8v3M9 15h5M11.5 12.5v5"/><circle cx="20" cy="8" r="2"/></symbol>
+    <symbol id="brush" viewBox="0 0 24 24"><path d="M6 12V9a6 6 0 0 1 12 0v3M3 12h18v6H3zM5 18v4m4-4v4m6-4v4m4-4v4"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 8a6 6 0 0 1 0 8M20 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </defs></svg>
+  <main class="app">
+    <header class="topbar">
+      <span class="brand"><span class="brand-icon"><svg><use href="#water"/></svg></span>маленькая мойка</span>
+      <div class="cleanliness"><div class="progress-label"><span>Чистота</span><strong id="percent">0<span>%</span></strong></div><div id="progress" class="progress-track" role="progressbar" aria-label="Чистота ковра" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div></div>
+      <button id="soundButton" class="icon-button" aria-label="Включить звук воды" aria-pressed="false" title="Звук воды"><svg><use href="#sound"/></svg><span class="mute-line"></span></button>
+    </header>
+
+    <section class="washroom" aria-label="Мойка ковра">
+      <canvas id="game" width="1000" height="800" tabindex="0" aria-label="Грязный ковёр. Зажмите и ведите мышью или пальцем, чтобы мыть. С клавиатуры: стрелки перемещают инструмент, пробел включает его. 1 — душ, 2 — пена, 3 — щётка." aria-describedby="keyboardHelp"></canvas>
+      <div class="start-hint" id="startHint"><span class="hint-dot"></span><span id="hintText">Зажми и веди по ковру</span></div>
+      <p class="load-error" id="loadError" role="alert" hidden>Не получилось загрузить ковёр. <button id="reloadButton">Попробовать ещё раз</button></p>
+    </section>
+    <section class="tool-tray" aria-label="Инструменты для мойки">
+      <button class="tool active" data-tool="water" aria-pressed="true"><svg><use href="#water"/></svg><span><strong>Душ</strong><small>Мощная струя</small></span><kbd>1</kbd></button>
+      <button class="tool" data-tool="foam" aria-pressed="false"><svg><use href="#soap"/></svg><span><strong>Пена</strong><small>Размягчить грязь</small></span><kbd>2</kbd></button>
+      <button class="tool" data-tool="brush" aria-pressed="false"><svg><use href="#brush"/></svg><span><strong>Щётка</strong><small>Потереть ковёр</small></span><kbd>3</kbd></button>
+    </section>
+    <div class="bottom-bar">
+      <p class="status" id="status"><svg><use href="#water"/></svg><span id="statusText">Смывай грязь мощной струёй.</span></p>
+      <button id="resetButton" class="reset-button"><svg><use href="#reset"/></svg><span id="resetText">Заново</span></button>
+    </div>
+    <footer>Без таймера и сложных правил.</footer>
+    <p id="keyboardHelp" class="sr-only">Стрелки перемещают инструмент, пробел включает его. Клавиши 1, 2, 3 выбирают душ, пену и щётку. Кнопка «Заново» возвращает грязный ковёр.</p>
+    <p id="announcement" class="sr-only" aria-live="polite"></p>
+    <noscript><p>Чтобы играть, включите JavaScript в браузере.</p></noscript>
+  </main>
+  <dialog id="winDialog" class="win-dialog" aria-labelledby="winTitle" aria-describedby="winSubtitle">
+    <button id="winCloseButton" class="win-close" aria-label="Закрыть поздравление"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <div class="win-badge" aria-hidden="true"><svg><use href="#check"/></svg></div>
+    <h2 id="winTitle" tabindex="-1">Вы супер!</h2>
+    <p id="winSubtitle">Ждём на РФД через неделю</p>
+    <button id="winReplayButton" class="win-replay"><svg aria-hidden="true"><use href="#reset"/></svg>Ещё раз</button>
+  </dialog>
+  <script src="wash-state.js?v=three-layers-1"></script>
+  <script src="game.js?v=win-popup-1"></script>
+</body>
+</html>
