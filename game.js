@@ -31,7 +31,7 @@
   function drawClean() {
     const rand=seeded(4321);
     cc.clearRect(0,0,W,H);
-    cc.save();cc.shadowColor='#29342145';cc.shadowBlur=25;cc.shadowOffsetY=12;
+    cc.save();cc.shadowColor='#000000cc';cc.shadowBlur=25;cc.shadowOffsetY=12;
     rect(cc,R.x,R.y,R.w,R.h,2,'#564330');cc.restore();
     // Loose cotton fringe, outside the washable textile.
     cc.lineCap='round';
@@ -45,12 +45,12 @@
   }
 
   function drawFloor() {
-    fc.fillStyle='#e1e5d9';fc.fillRect(0,0,W,H);
-    fc.strokeStyle='#b7c2ac20';fc.lineWidth=1.5;
+    fc.fillStyle='#0b0b0b';fc.fillRect(0,0,W,H);
+    fc.strokeStyle='#ffffff07';fc.lineWidth=1.5;
     for(let x=0;x<W;x+=200){fc.beginPath();fc.moveTo(x,0);fc.lineTo(x,H);fc.stroke();}
     for(let y=0;y<H;y+=200){fc.beginPath();fc.moveTo(0,y);fc.lineTo(W,y);fc.stroke();}
-    rect(fc,448,754,104,13,6,'#b6c1ab50');
-    fc.strokeStyle='#9eaf9360';fc.lineWidth=2;
+    rect(fc,448,754,104,13,6,'#242424');
+    fc.strokeStyle='#55514b';fc.lineWidth=2;
     for(let x=459;x<543;x+=8){fc.beginPath();fc.moveTo(x,757);fc.lineTo(x,764);fc.stroke();}
   }
   function drawDirt() {
@@ -154,14 +154,14 @@
       ctx.shadowColor='#182c2538';ctx.shadowBlur=12;ctx.shadowOffsetY=7;
       rect(ctx,-73,-39,146,78,22,'#c2a56f');ctx.shadowColor='transparent';
       for(let i=-67;i<69;i+=5){ctx.strokeStyle=i%3?'#daca9e':'#9c865b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(i,30);ctx.lineTo(i+(down?Math.sin(t*.03)*3:0),49);ctx.stroke();}
-      rect(ctx,-73,-43,146,74,20,'#d5b67b');rect(ctx,-53,-31,106,46,18,'#627859');rect(ctx,-44,-25,88,25,11,'#8f9f77');
+      rect(ctx,-73,-43,146,74,20,'#d5b67b');rect(ctx,-53,-31,106,46,18,'#494744');rect(ctx,-44,-25,88,25,11,'#91897a');
       ctx.restore();return;
     }
     if(tool==='foam') {
       if(down){ctx.strokeStyle='#fbfff6bb';ctx.lineWidth=3;for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(x+58,y+25);ctx.lineTo(x-38+i*17,y-27+Math.sin(t*.015+i)*12);ctx.stroke();}}
       ctx.translate(x+55,y+58);ctx.rotate(.3);ctx.shadowColor='#263a292c';ctx.shadowBlur=12;ctx.shadowOffsetY=7;
-      rect(ctx,-29,-20,58,89,15,'#f1ead5');rect(ctx,-22,2,44,42,7,'#a2b394');
-      rect(ctx,-16,-37,32,20,4,'#758b69');rect(ctx,-7,-59,14,25,3,'#d2dbc8');rect(ctx,-27,-66,41,11,4,'#728b68');
+      rect(ctx,-29,-20,58,89,15,'#f1ead5');rect(ctx,-22,2,44,42,7,'#9b8b70');
+      rect(ctx,-16,-37,32,20,4,'#605a50');rect(ctx,-7,-59,14,25,3,'#dad6cb');rect(ctx,-27,-66,41,11,4,'#605a50');
       ctx.strokeStyle='#f4f6e6';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,23,10,0,Math.PI*2);ctx.stroke();ctx.restore();return;
     }
     // A dense, fast pressure jet with an opaque core, moving filaments and impact mist.
@@ -187,10 +187,10 @@
     }
     ctx.translate(x+190,y+220);ctx.rotate(-.76);
     ctx.shadowColor='#243d3440';ctx.shadowBlur=10;ctx.shadowOffsetY=6;
-    ctx.strokeStyle='#40594b';ctx.lineWidth=13;ctx.beginPath();ctx.moveTo(1,61);ctx.bezierCurveTo(23,125,72,130,106,175);ctx.stroke();
-    rect(ctx,-19,-21,38,87,11,'#47664f');rect(ctx,-11,-15,12,65,5,'#7a9278');
+    ctx.strokeStyle='#62605b';ctx.lineWidth=13;ctx.beginPath();ctx.moveTo(1,61);ctx.bezierCurveTo(23,125,72,130,106,175);ctx.stroke();
+    rect(ctx,-19,-21,38,87,11,'#4b4a46');rect(ctx,-11,-15,12,65,5,'#a39b8c');
     rect(ctx,-8,-82,16,63,4,'#bbc9c5');rect(ctx,-4,-82,5,63,2,'#e0e9e3');rect(ctx,-18,-91,36,21,5,'#b99e5c');
-    rect(ctx,-18,-91,36,6,3,'#dfce92');rect(ctx,-10,-1,20,17,4,'#324b3a');
+    rect(ctx,-18,-91,36,6,3,'#dfce92');rect(ctx,-10,-1,20,17,4,'#292927');
     ctx.restore();
   }
 
